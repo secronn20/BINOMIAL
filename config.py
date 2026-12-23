@@ -1,3 +1,4 @@
+
 import os
 from pathlib import Path
 
@@ -9,10 +10,16 @@ load_dotenv(BASE_DIR / ".env")
 
 class Config:
     SECRET_KEY = os.getenv("SECRET_KEY", "dev-only")
-    DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{BASE_DIR / 'database' / 'database.db'}")
+
+    # PostgreSQL untuk Vercel, SQLite untuk lokal
+    DATABASE_URL = os.getenv(
+        "DATABASE_URL",
+        f"sqlite:///{BASE_DIR / 'database' / 'database.db'}"
+    )
+
     MAX_CONTENT_LENGTH = 1_000_000
 
-        # Konfigurasi AI
+    # Konfigurasi AI
     AI_PROVIDER = os.getenv("AI_PROVIDER", "gemini").strip().lower()
     AI_API_KEY = os.getenv("AI_API_KEY", "")
     DEFAULT_AI_MODEL = "gemini-3.8-flash"

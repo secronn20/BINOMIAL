@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Simulasi{% endblock %}
+{% block content %}
+<h1>Simulasi interaktif</h1>
+<div class="row g-3">
+  <div class="col-lg-4"><div class="panel"><div id="form"></div>
+    <label class="form-label mt-3">Jumlah percobaan</label>
+    <select class="form-select" id="preset"><option>100</option><option>500</option><option selected>1000</option><option>5000</option><option>10000</option><option value="">Custom</option></select>
+    <input class="form-control mt-2" id="custom" type="number" min="1" max="100000" placeholder="1 sampai 100.000" hidden>
+    <label class="form-label mt-2">Random seed (opsional)</label><input class="form-control" id="seed" type="number" min="0">
+    <div class="d-flex flex-wrap gap-2 mt-3">
+      <button class="btn btn-primary" id="start">Start</button><button class="btn btn-outline-primary" id="pause" disabled>Pause</button>
+      <button class="btn btn-outline-primary" id="step">Step</button><button class="btn btn-outline-secondary" id="reset">Reset</button></div>
+  </div></div>
+  <div class="col-lg-8">
+    <div class="panel" aria-live="polite"><div id="status" class="muted">Tekan Start untuk menjalankan, atau Step untuk satu percobaan.</div>
+      <div class="progress my-2" style="height:8px"><div class="progress-bar" id="bar" style="width:0"></div></div>
+      <div id="stats"></div><div id="trial" class="mt-2"></div></div>
+    <div class="panel"><h2>Distribusi empiris dan teoretis</h2><div class="chartbox"><canvas id="hist"></canvas></div></div>
+    <div class="panel"><h2>Konvergensi peluang</h2><div class="chartbox"><canvas id="conv"></canvas></div></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/simulation.js') }}"></script>{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}{% from '_cards.html' import cards, spark_script with context %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1><i data-lucide="sigma"></i> Probability Distribution Learning System</h1>
+<p class="muted">Pelajari, hitung, visualisasikan, dan simulasikan delapan distribusi probabilitas.</p>
+<div class="d-flex flex-wrap gap-2 mb-3">
+  <a class="btn btn-primary" href="/discrete">Distribusi diskrit</a><a class="btn btn-primary" href="/continuous">Distribusi kontinu</a>
+  <a class="btn btn-outline-primary" href="/simulation">Simulasi</a><a class="btn btn-outline-primary" href="/ai">AI Assistant</a>
+</div>
+<div class="row g-3">
+  {% for value, label in [(distributions|length,'Distribusi'),(2,'Kategori'),(total,'Perhitungan tersimpan'),(sims,'Simulasi dijalankan')] %}
+  <div class="col-6 col-lg-3"><div class="panel stat h-100 mb-0"><b>{{ value }}</b><span>{{ label }}</span></div></div>
+  {% endfor %}
+</div>
+<div class="panel mt-3">
+  <h2>Aktivitas terakhir</h2>
+  {% if recent %}
+  <p>Distribusi terakhir digunakan: <strong>{{ recent[0].name }}</strong></p>
+  <div class="table-responsive"><table class="table table-sm mb-0"><tr><th>Distribusi</th><th>Hasil</th><th></th></tr>
+  {% for r in recent %}<tr><td>{{ r.name }}</td><td>{{ '%.6f'|format(r.result) }}</td><td><a href="/history?open={{ r.id }}">Lihat detail</a></td></tr>{% endfor %}
+  </table></div>
+  {% else %}<p class="mb-0 muted">Belum ada perhitungan. <a href="/calculator">Hitung peluang pertama Anda</a>.</p>{% endif %}
+</div>
+<h2>Distribusi diskrit</h2>{{ cards('discrete') }}
+<h2>Distribusi kontinu</h2>{{ cards('continuous') }}
+{% endblock %}
+{% block scripts %}{{ spark_script() }}{% endblock %}

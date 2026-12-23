@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}{{ d.name }}{% endblock %}
+{% block content %}
+<h1>Distribusi {{ d.name }}</h1>
+<p>{{ d.theory }}</p>
+<div class="d-flex flex-wrap gap-2 mb-3">
+  <a class="btn btn-primary" href="/calculator?dist={{ d.id }}">Hitung peluang</a>
+  <a class="btn btn-outline-primary" href="/visualization?dist={{ d.id }}">Lihat grafik</a>
+  <a class="btn btn-outline-primary" href="/simulation?dist={{ d.id }}">Jalankan simulasi</a>
+</div>
+<div class="row g-3">
+  <div class="col-md-6"><div class="panel h-100"><h2>Karakteristik</h2><ul class="mb-0">{% for c in d.characteristics %}<li>{{ c }}</li>{% endfor %}</ul></div></div>
+  <div class="col-md-6"><div class="panel h-100"><h2>Syarat penggunaan</h2><ul class="mb-0">{% for c in d.conditions %}<li>{{ c }}</li>{% endfor %}</ul></div></div>
+</div>
+<div class="panel mt-3"><h2>Parameter</h2><ul>{% for p in d.params %}<li>{{ p.label }}</li>{% endfor %}</ul>
+<h2>Rumus</h2><div id="f"></div></div>
+{% endblock %}
+{% block scripts %}<script>
+$('#f').innerHTML = [{{ d.pdf_latex|tojson }}, {{ d.cdf_latex|tojson }}{% if d.category == 'continuous' %}, String.raw`P(a\leq X\leq b)=F(b)-F(a),\quad P(X=x)=0`{% endif %}].map(tex).join('');
+</script>{% endblock %}

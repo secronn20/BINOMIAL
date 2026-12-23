@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% from '_cards.html' import cards, spark_script with context %}
+{% block title %}Distribusi Diskrit{% endblock %}
+{% block content %}<h1>Distribusi Diskrit</h1><p class="muted">Variabel acak diskrit mengambil nilai yang dapat dicacah. Peluang tiap nilai diberikan oleh fungsi massa peluang (PMF).</p>{{ cards(category) }}{% endblock %}
+{% block scripts %}{{ spark_script() }}{% endblock %}

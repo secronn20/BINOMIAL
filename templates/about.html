@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Tentang{% endblock %}
+{% block content %}
+<h1>Tentang aplikasi</h1>
+<div class="panel"><h2>Latar belakang</h2><p>Banyak pelajar menghafal rumus distribusi tanpa melihat bagaimana bentuk dan peluangnya berubah saat parameter diubah. PDLS menghubungkan rumus, perhitungan, grafik, dan percobaan acak dalam satu tempat.</p>
+<h2>Tujuan</h2><p>Membantu pengguna memahami, menghitung, memvisualisasikan, dan menyimulasikan distribusi probabilitas.</p>
+<h2>Manfaat</h2><p class="mb-0">Belajar mandiri dengan umpan balik langsung, bahan ajar bagi pengajar, dan laporan perhitungan yang dapat diunduh.</p></div>
+<div class="row g-3"><div class="col-md-6"><div class="panel h-100"><h2>Distribusi diskrit</h2><p>Nilai dapat dicacah dan peluang tiap nilai diberikan oleh PMF.</p><ul>{% for d in distributions.values() if d.category=='discrete' %}<li><a href="/learn/{{ d.id }}">{{ d.name }}</a></li>{% endfor %}</ul></div></div>
+<div class="col-md-6"><div class="panel h-100"><h2>Distribusi kontinu</h2><p>Nilai berada pada interval; peluang adalah luas di bawah PDF dan P(X = x) = 0.</p><ul>{% for d in distributions.values() if d.category=='continuous' %}<li><a href="/learn/{{ d.id }}">{{ d.name }}</a></li>{% endfor %}</ul></div></div></div>
+<div class="panel mt-3"><h2>Teknologi</h2><p>Python, Flask, NumPy, SciPy, SQLite, SQLAlchemy, ReportLab, Matplotlib, Bootstrap 5, Chart.js, dan KaTeX.</p>
+<h2>Integrasi AI</h2><p class="mb-0">Model bahasa dipakai untuk merangkum hasil, menjawab pertanyaan, dan menulis cerita studi kasus. Semua angka dihitung oleh backend. Jawaban AI tetap dapat keliru, sehingga periksa kembali penjelasannya. Data yang dikirim ke penyedia AI hanya pertanyaan dan ringkasan perhitungan.</p></div>
+{% endblock %}

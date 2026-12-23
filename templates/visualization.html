@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Visualisasi{% endblock %}
+{% block content %}
+<h1>Visualisasi distribusi</h1>
+<div class="row g-3">
+  <div class="col-lg-4"><div class="panel"><div id="form"></div></div></div>
+  <div class="col-lg-8"><div class="panel">
+    <div class="btn-group mb-2" role="group">
+      <input type="radio" class="btn-check" name="mode" id="m1" value="density" checked><label class="btn btn-sm btn-outline-primary" for="m1">PMF / PDF</label>
+      <input type="radio" class="btn-check" name="mode" id="m2" value="cdf"><label class="btn btn-sm btn-outline-primary" for="m2">CDF</label>
+    </div>
+    <div id="error"></div><div class="chartbox"><canvas id="chart"></canvas></div><div class="muted" id="info"></div>
+    <button class="btn btn-sm btn-outline-secondary mt-2" id="png">Unduh grafik</button>
+  </div></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/visualization.js') }}"></script>{% endblock %}

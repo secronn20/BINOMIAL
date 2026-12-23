@@ -1,0 +1,44 @@
+@font-face{font-family:Plex;font-weight:400;src:url(../vendor/fonts/ibm-plex-sans-latin-400-normal.woff2)}
+@font-face{font-family:Plex;font-weight:500;src:url(../vendor/fonts/ibm-plex-sans-latin-500-normal.woff2)}
+@font-face{font-family:Plex;font-weight:600;src:url(../vendor/fonts/ibm-plex-sans-latin-600-normal.woff2)}
+@font-face{font-family:Plex;font-weight:700;src:url(../vendor/fonts/ibm-plex-sans-latin-700-normal.woff2)}
+:root{--navy:#14213D;--blue:#2563EB;--cyan:#06B6D4;--bg:#F8FAFC;--card:#fff;--text:#1E293B;--ok:#16A34A;--line:#E2E8F0;--muted:#64748B}
+body{background:var(--bg);color:var(--text);font-family:Plex,system-ui,sans-serif}
+h1,h2,h3{color:var(--navy);font-weight:700}h1{font-size:1.7rem}h2{font-size:1.2rem}h3{font-size:1rem}
+a{color:var(--blue);text-decoration:none}
+.side{position:fixed;inset:0 auto 0 0;width:240px;background:var(--navy);padding:18px 12px;overflow:auto;z-index:30;transition:transform .2s}
+.brand{display:flex;gap:10px;align-items:center;color:#fff;font-weight:700;font-size:1.25rem;padding:0 8px 18px}
+.brand svg{color:var(--cyan)}
+.side a.nav{display:flex;gap:10px;align-items:center;color:#CBD5E1;padding:9px 12px;border-radius:8px;margin-bottom:2px;font-size:.93rem}
+.side a.nav:hover{background:#ffffff14;color:#fff}.side a.nav.active{background:var(--blue);color:#fff}
+.side svg,.btn svg{width:18px;height:18px}
+.top{margin-left:240px;height:56px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 24px;position:sticky;top:0;z-index:20}
+.top strong{flex:1}.pill{font-size:.78rem;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--muted)}.pill.on{color:var(--ok);border-color:var(--ok)}
+main{margin-left:240px;padding:24px;max-width:1500px}
+#menu{display:none}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 1px 3px #14213d0d;margin-bottom:16px;min-width:0}
+.dist{display:flex;flex-direction:column;height:100%;transition:border-color .15s,transform .15s;color:var(--text);margin:0}
+.dist:hover{border-color:var(--blue);transform:translateY(-2px)}
+.dist .spark{width:100%;height:64px;margin:6px 0 10px;border-bottom:1px solid var(--line)}
+.dist p{font-size:.88rem;color:var(--muted);flex:1}
+.stat b{display:block;font-size:1.8rem;color:var(--navy)}.stat span{color:var(--muted);font-size:.85rem}
+.btn-primary{background:var(--blue);border-color:var(--blue)}
+.btn svg{margin-right:6px;vertical-align:-3px}
+.muted{color:var(--muted);font-size:.87rem}
+.chartbox{position:relative;height:330px}
+.big{font-size:2.4rem;font-weight:700;color:var(--navy);line-height:1.1;font-variant-numeric:tabular-nums}
+.math{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.steps{list-style:none;padding:0;counter-reset:s;margin:0}
+.steps li{counter-increment:s;border-left:2px solid var(--line);margin-left:12px;padding:0 0 16px 22px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:-13px;top:0;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-size:.75rem;display:grid;place-items:center}
+.steps li:last-child{border-color:transparent}
+.spin{display:inline-block;width:18px;height:18px;border:2px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:r .7s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+.ball{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;margin:2px;font-size:.75rem;background:#E2E8F0}
+.ball.ok{background:var(--ok);color:#fff}
+.pre{white-space:pre-wrap}
+table{font-variant-numeric:tabular-nums}
+.bubble{border-radius:10px;padding:10px 14px;margin-bottom:8px;white-space:pre-wrap;background:#F1F5F9}.bubble.me{background:var(--blue);color:#fff;margin-left:15%}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+@media(max-width:900px){.side{transform:translateX(-100%)}body.open .side{transform:none;box-shadow:0 0 0 100vmax #0006}.top,main{margin-left:0}#menu{display:inline-block}main{padding:14px}.top{padding:0 14px}.chartbox{height:270px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:2s!important;transition:none!important}}

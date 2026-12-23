@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% from '_cards.html' import cards, spark_script with context %}
+{% block title %}Distribusi Kontinu{% endblock %}
+{% block content %}<h1>Distribusi Kontinu</h1><p class="muted">Variabel acak kontinu mengambil nilai pada suatu interval. P(X = x) = 0, sehingga peluang dihitung sebagai luas area: P(a ≤ X ≤ b) = F(b) − F(a).</p>{{ cards(category) }}{% endblock %}
+{% block scripts %}{{ spark_script() }}{% endblock %}

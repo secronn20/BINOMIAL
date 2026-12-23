@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Kalkulator{% endblock %}
+{% block content %}
+<h1>Kalkulator probabilitas</h1>
+<div class="row g-3">
+  <div class="col-lg-4"><div class="panel"><div id="form"></div>
+    <button id="save" class="btn btn-primary w-100 mt-3">Hitung dan simpan</button>
+    <p class="muted mt-2 mb-0">Hasil diperbarui otomatis saat input berubah. Tombol ini menyimpannya ke riwayat.</p></div></div>
+  <div class="col-lg-8">
+    <div class="panel" id="result" aria-live="polite"></div>
+    <div id="more">
+      <div class="panel"><div class="chartbox"><canvas id="chart"></canvas></div><div class="muted" id="note"></div>
+        <button class="btn btn-sm btn-outline-secondary mt-2" id="png">Unduh grafik</button></div>
+      <div class="panel"><h2>Rumus otomatis</h2><div id="formula"></div></div>
+      <div class="panel"><h2>Penyelesaian langkah demi langkah</h2><div id="steps"></div></div>
+      <div class="panel"><h2>Rangkuman AI</h2><div id="summary" class="muted">Simpan perhitungan, lalu buat rangkuman.</div>
+        <button class="btn btn-outline-primary mt-2" id="ai">Generate AI Summary</button></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/calculator.js') }}"></script>{% endblock %}

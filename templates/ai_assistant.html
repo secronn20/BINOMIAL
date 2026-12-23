@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}AI Assistant{% endblock %}
+{% block content %}
+<h1>AI Assistant</h1>
+{% if not ai_ready %}<div class="alert alert-warning">AI belum aktif. Isi <code>AI_API_KEY</code> pada file <code>.env</code>, lalu jalankan ulang aplikasi.</div>{% endif %}
+<div class="row g-3">
+  <div class="col-lg-7"><div class="panel"><h2>Tanya jawab</h2>
+    <div id="chat" aria-live="polite"></div>
+    <div class="d-flex flex-wrap gap-2 my-2" id="examples"></div>
+    <label class="form-label" for="q">Pertanyaan Anda</label>
+    <textarea class="form-control" id="q" rows="3" maxlength="2000"></textarea>
+    <button class="btn btn-primary mt-2" id="ask">Kirim pertanyaan</button></div></div>
+  <div class="col-lg-5"><div class="panel"><h2>Rangkuman hasil perhitungan</h2>
+    <label class="form-label" for="calc">Perhitungan tersimpan</label><select class="form-select" id="calc"></select>
+    <button class="btn btn-primary mt-2" id="sum">Generate AI Summary</button><div id="summary" class="mt-3"></div></div>
+    <div class="panel"><h2>Studi kasus otomatis</h2><p class="muted">Buat soal beserta kunci dan pembahasan.</p><a class="btn btn-outline-primary" href="/case-study">Buka generator</a></div></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/ai.js') }}"></script>{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Riwayat{% endblock %}
+{% block content %}
+<h1>Riwayat perhitungan</h1>
+<div class="panel"><div class="row g-2">
+  <div class="col-md-5"><input class="form-control" id="q" placeholder="Cari riwayat" aria-label="Cari riwayat"></div>
+  <div class="col-md-4"><select class="form-select" id="f" aria-label="Filter distribusi"><option value="">Semua distribusi</option>{% for d in distributions.values() %}<option value="{{ d.id }}">{{ d.name }}</option>{% endfor %}</select></div>
+  <div class="col-md-3"><a class="btn btn-outline-primary w-100" id="csv">Ekspor CSV</a></div></div>
+  <div class="table-responsive mt-3"><table class="table align-middle mb-0"><thead><tr><th>Waktu</th><th>Distribusi</th><th>Hasil</th><th>Aksi</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div>
+<div id="detail"></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/history.js') }}"></script>{% endblock %}

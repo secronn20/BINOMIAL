@@ -1,0 +1,28 @@
+{% macro cards(category) %}
+<div class="row g-3 mb-3">
+{% for d in distributions.values() if d.category == category %}
+  <div class="col-sm-6 col-xl-3"><div class="panel dist">
+    <h3><i data-lucide="{{ d.icon }}"></i> {{ d.name }}</h3>
+    <div class="muted">{{ 'Diskrit' if category == 'discrete' else 'Kontinu' }}</div>
+    <svg class="spark" data-spark="{{ d.id }}" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <p>{{ d.short }}</p>
+    <div class="d-flex gap-2"><a class="btn btn-sm btn-outline-primary" href="/learn/{{ d.id }}">Pelajari</a>
+    <a class="btn btn-sm btn-primary" href="/calculator?dist={{ d.id }}">Mulai Hitung</a></div>
+  </div></div>
+{% endfor %}
+</div>
+{% endmacro %}
+{% macro spark_script() %}
+<script>
+document.querySelectorAll('[data-spark]').forEach(async svg => {
+  const d = DIST[svg.dataset.spark];
+  const {chart: c} = await api('/api/visualize/' + d.id, {parameters: Object.fromEntries(d.params.map(p => [p.key, p.default]))});
+  const max = Math.max(...c.y), n = c.y.length;
+  if (c.kind === 'discrete') svg.innerHTML = c.y.map((v, i) => `<rect x="${i * 100 / n}" y="${40 - v / max * 38}" width="${80 / n}" height="${v / max * 38}" fill="#2563EB"/>`).join('');
+  else {
+    const pts = c.x.map((x, i) => `${(x - c.x[0]) / (c.x.at(-1) - c.x[0]) * 100},${40 - (c.y[i] ?? 0) / max * 38}`).join(' ');
+    svg.innerHTML = `<polygon points="0,40 ${pts} 100,40" fill="#06B6D433"/><polyline points="${pts}" fill="none" stroke="#06B6D4" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
+  }
+});
+</script>
+{% endmacro %}

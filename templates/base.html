@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}PDLS{% endblock %} | Probability Distribution Learning System</title>
+{% for f in ['bootstrap.min.css','katex.min.css'] %}<link rel="stylesheet" href="{{ url_for('static', filename='vendor/'+f) }}">{% endfor %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<nav class="side" aria-label="Menu utama">
+  <div class="brand"><i data-lucide="sigma"></i> PDLS</div>
+  {% for url, icon, label in [('/','layout-dashboard','Dashboard'),('/discrete','bar-chart-3','Distribusi Diskrit'),('/continuous','activity','Distribusi Kontinu'),('/calculator','calculator','Kalkulator Probabilitas'),('/visualization','line-chart','Visualisasi'),('/simulation','dices','Simulasi'),('/ai','bot','AI Assistant'),('/case-study','book-open','Studi Kasus'),('/history','history','Riwayat Perhitungan'),('/about','info','Tentang Aplikasi')] %}
+  <a class="nav {{ 'active' if request.path == url }}" href="{{ url }}"><i data-lucide="{{ icon }}"></i>{{ label }}</a>
+  {% endfor %}
+</nav>
+<header class="top">
+  <button id="menu" class="btn btn-sm btn-outline-secondary" aria-label="Buka menu">☰</button>
+  <strong>Probability Distribution Learning System</strong>
+  <span class="pill {{ 'on' if ai_ready }}">{{ 'AI aktif' if ai_ready else 'AI nonaktif' }}</span>
+</header>
+<main>{% block content %}{% endblock %}</main>
+<script>const DIST = {{ distributions|tojson }};</script>
+{% for f in ['chart.umd.js','katex.min.js','lucide.min.js'] %}<script src="{{ url_for('static', filename='vendor/'+f) }}"></script>{% endfor %}
+<script src="{{ url_for('static', filename='js/common.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>
